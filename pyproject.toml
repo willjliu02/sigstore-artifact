@@ -1,6 +1,6 @@
 [project]
 name = "sscs-hw"
-version = "0.1.0"
+version = "1.0.0"
 description = "Homework Assignment for NYU CS-GY 9223 Software Supply Chain Security"
 authors = [
     {name = "willjliu02",email = "william.liu1107@gmail.com"}
@@ -8,12 +8,8 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "ruff (>=0.17.1,<0.18.0)",
-    "mypy (>=2.4.0,<3.0.0)",
-    "bandit (>=1.9.4,<2.0.0)",
     "requests (>=2.34.2,<3.0.0)",
     "cryptography (>=50.0.2,<51.0.0)",
-    "pytest (>=9.1.1,<10.0.0)",
 ]
 
 
@@ -24,7 +20,11 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "pre-commit (>=4.7.0,<5.0.0)",
-    "pytest-cov (>=7.1.0,<8.0.0)"
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "ruff (>=0.17.1,<0.18.0)",
+    "mypy (>=2.4.0,<3.0.0)",
+    "bandit (>=1.9.4,<2.0.0)",
+    "pytest (>=9.1.1,<10.0.0)"
 ]
 
 [tool.pytest.ini_options]
