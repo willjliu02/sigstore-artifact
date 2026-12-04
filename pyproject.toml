@@ -1,6 +1,6 @@
 [project]
-name = "sscs-hw"
-version = "1.0.0"
+name = "python_rekor_monitor"
+version = "0.1.0"
 description = "Homework Assignment for NYU CS-GY 9223 Software Supply Chain Security"
 authors = [
     {name = "willjliu02",email = "william.liu1107@gmail.com"}
