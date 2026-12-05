@@ -12,9 +12,9 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 
-from python_rekor_monitor import main as app
-from python_rekor_monitor import merkle_proof as merkle
-from python_rekor_monitor import util
+from rekor_monitor_wjl9629 import main as app
+from rekor_monitor_wjl9629 import merkle_proof as merkle
+from rekor_monitor_wjl9629 import util
 
 
 @pytest.fixture(autouse=True)
