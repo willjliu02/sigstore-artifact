@@ -27,15 +27,19 @@ jobs:
           poetry install
 
       - name: Run code format check
-        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
-        with:
-          args: format --check
-          version: "0.17.1"
+        run: poetry run ruff format --check .
+        # omitting to use ruff version
+        # uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        # with:
+        #   args: format --check
+        #   version: "0.17.1"
 
       - name: Lint check
-        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
-        with:
-          version: "0.17.1"
+        run: poetry run ruff check .
+        # omitting to use ruff version
+        # uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        # with:
+        #   version: "0.17.1"
 
       - name: Static Security Check
         run: poetry run bandit -r src tests scripts --severity-level medium --confidence-level medium
