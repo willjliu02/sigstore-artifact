@@ -53,6 +53,3 @@ jobs:
 
       - name: Unit Tests and Coverage
         run: poetry run pytest --cov=rekor_monitor_wjl9629 --cov-report=term-missing --cov-fail-under=75
-
-      
-      
