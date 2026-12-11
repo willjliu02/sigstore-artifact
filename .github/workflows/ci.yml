@@ -27,22 +27,28 @@ jobs:
           poetry install
 
       - name: Run code format check
-        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
-        with:
-          args: format --check
+        run: poetry run ruff format --check .
+        # omitting to use ruff version
+        # uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        # with:
+        #   args: format --check
+        #   version: "0.17.1"
 
       - name: Lint check
-        uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        run: poetry run ruff check .
+        # omitting to use ruff version
+        # uses: astral-sh/ruff-action@278981a28ce3188b1e39527901f38254bf3aac89 # v4.1.0
+        # with:
+        #   version: "0.17.1"
 
       - name: Static Security Check
-        uses: PyCQA/bandit-action@67a458d90fa11fb1463e91e7f4c8f068b5863c7f # v1.0.1
-        with:
-          targets:
-            - src
-            - tests
-            - scripts
-          severity: medium
-          confidence: medium
+        run: poetry run bandit -r src tests scripts --severity-level medium --confidence-level medium
+        # omitting because action requires 3.9
+        # uses: PyCQA/bandit-action@67a458d90fa11fb1463e91e7f4c8f068b5863c7f # v1.0.1
+        # with:
+        #   targets: src tests scripts
+        #   severity: medium
+        #   confidence: medium
 
       - name: Secret Scan
         uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
@@ -53,6 +59,3 @@ jobs:
 
       - name: Unit Tests and Coverage
         run: poetry run pytest --cov=rekor_monitor_wjl9629 --cov-report=term-missing --cov-fail-under=75
-
-      
-      
