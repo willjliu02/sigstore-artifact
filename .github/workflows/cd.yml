@@ -1,0 +1,51 @@
+name: Adding SBOM
+
+on:
+  push:
+    tags:
+      - "*"
+  create:
+    tags:
+      - "*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  add-sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.x"
+        
+      - name: Install Poetry
+        run: python -m pip install poetry
+
+      - name: Install CycloneDX from the lockfile
+        run: poetry install --no-root --only main
+
+      - name: Build the Project
+        run: poetry build
+
+      - name: Create SBOM
+        run: poetry run cyclonedx-py poetry --format=json --output-file=bom.cdx.json
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4.0.0
+        with:
+          name: bom.cdx.json
+          path: bom.cdx.json
+
+      - name: Attest SBOM
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e # v4.1.0
+        with:
+          subject-path: dist/*.whl
+          sbom-path: bom.cdx.json
+
+  
