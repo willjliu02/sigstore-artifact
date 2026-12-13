@@ -1,5 +1,5 @@
 # Python Rekor Monitor Template
-[![Repo Posture](https://github.com/willjliu02/sigstore-artifact/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/willjliu02/sigstore-artifact/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/willjliu02/sigstore-artifact/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/willjliu02/sigstore-artifact/actions/workflows/github-code-scanning/codeql)
 
 Verify artifact signatures and Rekor transparency log inclusion and consistency
 proofs. This project is coursework for NYU CS-GY 9223 Software Supply Chain Security.
