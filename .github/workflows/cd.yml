@@ -34,7 +34,7 @@ jobs:
         run: poetry build
 
       - name: Create SBOM
-        run: poetry run cyclonedx-py poetry --format=json --output-file=bom.cdx.json
+        run: poetry run cyclonedx-py poetry --output-file=bom.cdx.json
 
       - name: Upload SBOM
         uses: actions/upload-artifact@v4.0.0
