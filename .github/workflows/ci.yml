@@ -52,9 +52,11 @@ jobs:
 
       - name: Secret Scan
         uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
+        env: 
+          GH_REF_NAME: ${{ github.ref_name }}
         with:
           base: ""
-          head: ${{ github.ref_name }}
+          head: ${{ env.GH_REF_NAME }}
           extra_args: --results=verified,unknown
 
       - name: Unit Tests and Coverage
